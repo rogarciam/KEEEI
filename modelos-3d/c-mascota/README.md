@@ -56,4 +56,4 @@ puede sacar en tres colores con una impresora de un solo extrusor.
 > está en estudio una versión más redondeada con el mismo interior. Lo
 > hablamos en la [ADR 0008](../../docs/decisiones/0008-carcasa-c-mascota.md).
 
-<p align="center"><sub>Otras opciones: <a href="https://github.com/rogarciam/KEEEI/tree/carcasa/a-ranura-vertical/modelos-3d/a-ranura-vertical">A · ranura vertical</a> · <a href="https://github.com/rogarciam/KEEEI/tree/carcasa/b-organica/modelos-3d/b-organica">B · canto rodado</a></sub></p>
+<p align="center"><sub><a href="https://github.com/rogarciam/KEEEI">← KEEEI</a> · Otras opciones: <a href="https://github.com/rogarciam/KEEEI/tree/carcasa/a-ranura-vertical/modelos-3d/a-ranura-vertical">A · ranura vertical</a> · <a href="https://github.com/rogarciam/KEEEI/tree/carcasa/b-organica/modelos-3d/b-organica">B · canto rodado</a></sub></p>
