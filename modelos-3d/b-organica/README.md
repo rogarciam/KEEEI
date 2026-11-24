@@ -56,4 +56,4 @@ descolgarla, la subes y la sacas.
 > protoboard tiene que caber en el óvalo) y la pletina engancha solo 1,4 mm.
 > Hablamos de ello en la [ADR 0007](../../docs/decisiones/0007-carcasa-b-organica.md).
 
-<p align="center"><sub>Otras opciones: <a href="https://github.com/rogarciam/KEEEI/tree/carcasa/a-ranura-vertical/modelos-3d/a-ranura-vertical">A · ranura vertical</a> · <a href="https://github.com/rogarciam/KEEEI/tree/carcasa/c-mascota/modelos-3d/c-mascota">C · Keko</a></sub></p>
+<p align="center"><sub><a href="https://github.com/rogarciam/KEEEI">← KEEEI</a> · Otras opciones: <a href="https://github.com/rogarciam/KEEEI/tree/carcasa/a-ranura-vertical/modelos-3d/a-ranura-vertical">A · ranura vertical</a> · <a href="https://github.com/rogarciam/KEEEI/tree/carcasa/c-mascota/modelos-3d/c-mascota">C · Keko</a></sub></p>
