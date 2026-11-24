@@ -1,139 +1,78 @@
 <div align="center">
 
-<img src="docs/img/carcasa-a.gif" width="360" alt="KEEEI girando y despiezándose">
+<img src="docs/img/carcasa-a.gif" width="320" alt="KEEEI girando y despiezándose">
 
 # KEEEI
 
 **¿Hay alguien en el cubo?** Pregúntaselo a las llaves.
 
-[![PlatformIO](https://img.shields.io/badge/PlatformIO-ESP32-orange?logo=platformio)](https://platformio.org/)
-[![Telegram](https://img.shields.io/badge/avisa%20por-Telegram-26A5E4?logo=telegram)](docs/telegram.md)
-[![Impresión 3D](https://img.shields.io/badge/carcasa-imprimible%20sin%20soportes-3A3FD0)](#-las-carcasas)
+[![Canal de Telegram](https://img.shields.io/badge/canal-Telegram-26A5E4?logo=telegram)](https://t.me/+d0Bn9vQw8NdlMzM0)
+[![PlatformIO](https://img.shields.io/badge/PlatformIO-ESP32-orange?logo=platformio)](docs/compilar.md)
+[![Impresión 3D](https://img.shields.io/badge/carcasa-sin%20soportes-3A3FD0)](#las-carcasas)
 
 </div>
 
----
-
-En la IEEE SB Unizar hay una pregunta que se repite más que ninguna otra en el
-grupo: *«¿hay alguien en el cubo?»*. Casi siempre llega tarde, casi nunca tiene
-respuesta y, de vez en cuando, alguien cruza el campus para encontrarse la
-puerta cerrada.
-
-KEEEI acaba con eso. Es un llavero conectado: quien abre el cubo deja las llaves
-dentro y quien se va se las lleva. Cada vez que las llaves entran o salen,
-el canal de Telegram se actualiza solo.
+KEEEI es el llavero conectado del cubo de la IEEE SB Unizar. Quien abre deja
+las llaves en la ranura y quien se va se las lleva. Cada vez que entran o salen,
+el canal de Telegram se actualiza solo y muestra un único mensaje, el último:
 
 | Llaves dentro | Llaves fuera |
 |:---:|:---:|
 | 🟢 **Hay alguien en el cubo.** | 🔴 **No hay nadie en el cubo.** |
 
-El canal muestra siempre **un único mensaje**, el último. KEEEI borra el
-anterior antes de publicar, así que no hay que hacer scroll para saber cómo está
-el cubo ahora mismo.
-
 ## Cómo funciona
 
-```mermaid
-sequenceDiagram
-    actor Socio
-    participant K as KEEEI (ESP32)
-    participant T as Canal de Telegram
-    Socio->>K: mete el llavero en la ranura
-    Note over K: el empujador pisa el microswitch<br/>antirrebote de 80 ms
-    K->>K: LED verde parpadeando
-    K->>T: «🟢 Hay alguien en el cubo.»
-    T-->>K: OK
-    K->>K: guarda el estado en flash · LED verde fijo
-```
-
-Por dentro hay un ESP32, un microswitch de rodillo, un LED verde, otro rojo y
-una carcasa impresa en 3D. Si se va la luz o cae el wifi, KEEEI no se inventa
-nada: al volver compara el sensor con el último estado guardado en la memoria
-flash (NVS) y solo avisa si de verdad ha cambiado algo.
-
-Qué te está diciendo con los LED:
+Un ESP32 lee un microswitch que pisa el llavero y publica el estado en el canal.
+Guarda el último estado en flash, así que tras un corte de luz o de wifi solo
+avisa si algo ha cambiado de verdad.
 
 | LED | Significa |
 |---|---|
-| Verde fijo | Llaves dentro, todo enviado |
-| Rojo fijo | Llaves fuera, todo enviado |
-| Verde o rojo parpadeando rápido | Enviando el aviso a Telegram |
-| Los dos parpadeando rápido | Sin wifi o sin Telegram: lo está reintentando |
-| Los dos parpadeando lento | Arrancando, esperando al wifi |
+| Verde o rojo fijo | Llaves dentro o fuera, aviso enviado |
+| Verde o rojo parpadeando rápido | Enviando el aviso |
+| Los dos parpadeando rápido | Sin wifi o sin Telegram, reintentando |
+| Los dos parpadeando lento | Arrancando |
 
-La máquina de estados completa y las decisiones del firmware están en
-[docs/firmware.md](docs/firmware.md).
+## Las carcasas
 
-## 🧩 Las carcasas
-
-Hay tres diseños en estudio. Comparten el mismo mecanismo (un **cartucho**
-intercambiable con la ranura, el empujador y el microswitch) y la misma
-electrónica. Cambia todo lo demás. Cada uno vive en su propia rama de este
-repositorio y del documento de Onshape.
+Hay tres diseños en estudio, cada uno en su rama. Comparten electrónica y el
+mismo **cartucho** con la ranura y el microswitch, que se imprime aparte para
+poder recalibrarlo sin reimprimir la caja. Todos se imprimen sin soportes, en
+piezas de colores que se pegan.
 
 <table>
 <tr>
-<td align="center" width="33%"><img src="docs/img/carcasa-a.gif" height="220"><br><b>A · Ranura vertical</b><br>De pared, sobria, 5 piezas.<br><a href="https://github.com/rogarciam/KEEEI/tree/carcasa/a-ranura-vertical/modelos-3d/a-ranura-vertical">rama <code>carcasa/a-ranura-vertical</code></a></td>
-<td align="center" width="33%"><img src="docs/img/carcasa-b.gif" height="220"><br><b>B · Canto rodado</b><br>Orgánica, se cuelga de una pletina, 6 piezas.<br><a href="https://github.com/rogarciam/KEEEI/tree/carcasa/b-organica/modelos-3d/b-organica">rama <code>carcasa/b-organica</code></a></td>
-<td align="center" width="33%"><img src="docs/img/carcasa-c.gif" height="220"><br><b>C · Keko</b><br>Un robotito que se traga las llaves, de mesa, 9 piezas.<br><a href="https://github.com/rogarciam/KEEEI/tree/carcasa/c-mascota/modelos-3d/c-mascota">rama <code>carcasa/c-mascota</code></a></td>
+<td align="center" width="33%"><img src="docs/img/carcasa-a.gif" height="200"><br><b>A · Ranura vertical</b><br>De pared, sobria · 6 piezas<br><a href="https://github.com/rogarciam/KEEEI/tree/carcasa/a-ranura-vertical/modelos-3d/a-ranura-vertical">ver la carcasa</a></td>
+<td align="center" width="33%"><img src="docs/img/carcasa-b.gif" height="200"><br><b>B · Canto rodado</b><br>De pared, orgánica · 6 piezas<br><a href="https://github.com/rogarciam/KEEEI/tree/carcasa/b-organica/modelos-3d/b-organica">ver la carcasa</a></td>
+<td align="center" width="33%"><img src="docs/img/carcasa-c.gif" height="200"><br><b>C · Keko</b><br>De mesa, un robotito · 9 piezas<br><a href="https://github.com/rogarciam/KEEEI/tree/carcasa/c-mascota/modelos-3d/c-mascota">ver la carcasa</a></td>
 </tr>
 </table>
 
-Todas siguen las mismas reglas: se imprimen **sin soportes** (voladizos ≤ 45°,
-puentes ≤ 10 mm), en piezas que se pegan con pasadores de filamento, y se han
-revisado pieza a pieza en su orientación de impresión con un script de
-FeatureScript en Onshape. Están pensadas en tres filamentos: blanco, negro y
-azul violeta con purpurina.
+Cada carcasa trae su modelo paramétrico de Onshape, los STL y las
+instrucciones de impresión y montaje.
 
-## Ponerlo en marcha
+## Montar uno
 
-1. **Monta la electrónica.** Microswitch al GPIO 19, LED verde al 25 y rojo al
-   26. El esquema y la lista de materiales están en [docs/hardware.md](docs/hardware.md).
-2. **Prepara Telegram.** Crea el bot, añádelo al canal como administrador y
-   apunta el `chat_id` ([docs/telegram.md](docs/telegram.md)).
-3. **Rellena tus claves.** Copia `include/secrets.h.example` a
-   `include/secrets.h` y pon el wifi, el token y el `chat_id`. Ese archivo está
-   en `.gitignore`: no se sube nunca.
-4. **Compila y flashea** con PlatformIO:
-   ```bash
-   pio run -t upload
-   ```
-   Más detalle y problemas típicos en [docs/compilar.md](docs/compilar.md).
-5. **Imprime la carcasa** que más te guste, monta y cuelga (o planta) a KEEEI.
+1. **Electrónica:** microswitch al GPIO 19, LED verde al 25 y rojo al 26
+   ([hardware](docs/hardware.md)).
+2. **Telegram:** añade el bot al canal como administrador y apunta el `chat_id`
+   ([telegram](docs/telegram.md)).
+3. **Claves:** copia `include/secrets.h.example` a `include/secrets.h` y
+   rellénalo. Está en `.gitignore`: no se sube nunca.
+4. **Firmware:** `pio run -t upload` ([compilar](docs/compilar.md)).
+5. **Carcasa:** elige una de las tres, imprime y monta.
 
-## Qué hay en cada sitio
+## Más
 
-```
-src/, include/      firmware (C99 + un poco de C++ para las librerías de Arduino)
-docs/               cómo está hecho y por qué
-  decisiones/       registro de decisiones (ADR), una por archivo
-  calibracion.md    hoja para apuntar medidas y pruebas de impresión
-  poster/           plan visual y pósteres
-modelos-3d/         en cada rama de carcasa: FeatureScript, STL, render y README
-```
+- [docs/decisiones](docs/decisiones/README.md): por qué está hecho así, una
+  ficha por decisión.
+- [docs/calibracion.md](docs/calibracion.md): si imprimes una carcasa, apunta
+  aquí cómo te ha salido.
+- [docs/poster](docs/poster/README.md): pósteres A3 con el QR del canal.
+- [CONTRIBUTING.md](CONTRIBUTING.md): cómo proponer cambios.
 
-## Por qué está hecho así
+Licencia pendiente: la propuesta es MIT para el firmware y CC BY-SA 4.0 para
+modelos y documentación ([ADR 0004](docs/decisiones/0004-licencias.md)). El
+nombre y el logo de IEEE son marcas registradas.
 
-Cada decisión que no es obvia tiene su ficha corta en
-[docs/decisiones](docs/decisiones/README.md): por qué no hay bot, por qué los
-mensajes dicen «hay alguien», por qué el mecanismo es un cartucho aparte... Si
-vas a cambiar algo gordo, añade la tuya.
-
-## Colaborar
-
-¿Has impreso una carcasa y algo no encaja? Apunta tus medidas en
-[docs/calibracion.md](docs/calibracion.md) y abre un *issue*. Para cambios de
-código o de diseño, lee [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## Licencia
-
-Pendiente de decidir: la propuesta es MIT para el firmware y CC BY-SA 4.0 para
-los modelos, los pósteres y la documentación
-([ADR 0004](docs/decisiones/0004-licencias.md)). El nombre y el logo de IEEE
-son marcas registradas y no entran en ninguna de las dos.
-
----
-
-<div align="center">
-Hecho en la <b>IEEE Student Branch de la Universidad de Zaragoza</b>.
-</div>
+<div align="center"><sub>Hecho en la IEEE Student Branch de la Universidad de Zaragoza.</sub></div>
