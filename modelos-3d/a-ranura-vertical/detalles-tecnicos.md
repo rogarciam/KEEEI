@@ -18,12 +18,34 @@ rodillo del microswitch KW12-3. Un tope en el empujador protege la palanca
 | Cartucho mecanismo | Azul o blanco | Tumbado sobre su costado izquierdo | No (puentes ≤ 6,2 mm) |
 | Frontal | Blanco | Cara trasera sobre la cama (cara vista arriba) | No |
 | Tapa trasera | Azul eléctrico | Cara de pared sobre la cama | No |
-| Empujador | Cualquiera | De pie, sobre la cara trasera del tope | No |
+| Empujador | Cualquiera | De pie, sobre el extremo de la cola (tope con bisel de 45°) | No |
 
 **Montaje:** 1) insertos M3 en el cuerpo; 2) empujador en la guía y switch
 atornillado en el cartucho; 3) cartucho dentro del cuerpo por detrás hasta que
 apoye en el nervio, pegado; 4) frontal pegado sobre la cara frontal, centrado con 2 pasadores de filamento, y los LED desde dentro;
 5) protoboard en la tapa y tapa atornillada.
+
+## Iteración 2, tras la primera impresión (2026-11-22)
+
+Acabados y holguras, bien. Cambios:
+
+| # | Problema | Cambio |
+|---|---|---|
+| 1 | La franja de techo del cartucho acababa suelta junto a la tapa y flexaba | Lengüeta de 1,05 × 1,9 mm en todo el ancho del extremo de la franja, que entra en un alojamiento del canto superior de la tapa trasera (0,8 mm de tapa por encima y por detrás, holgura de ajuste firme en Z y 0,3 mm en Y para que la cadena de topes no sea hiperestática). Si la pared o la tapa son demasiado finas, la feature avisa y la quita |
+| 2 | El empujador se escondía en el cartucho: había hueco hasta el rodillo | Cola de 6,2 mm por detrás del tope (parámetro *Empujador: cola por detras del tope*). El tope sigue a la misma distancia de la punta. Su cara trasera pasa a bisel de 45° para imprimirlo de pie sobre la cola. Que sobraran 6,2 mm indica que el switch real está más atrás que en el modelo (los agujeros de montaje son provisionales) |
+| 3 | Agujeros de LED medidos a 2,5 mm (modelo 3,1) y LED de 5 mm | Agujero nominal de 5,8 mm: con la misma contracción sale a unos 5,2 mm, el LED pasa y su pestaña de 5,8 lo para. LED subidos a 41 mm |
+| 4 | QR del canal de Telegram en el frontal | QR de 25 × 25 módulos (1,2 mm) en relieve de 0,6 mm, con 2 módulos de margen blanco, sacado de `doc/keei_telegramchannel_qrcode.svg`. Una sola pieza con cambio de filamento en la capa de 1,6 mm. Dos piezas no sirven: las zonas blancas del QR son islas sueltas |
+| 5 | Indicación de uso | Pictograma en relieve sobre los LED: flecha hacia abajo y un llavero con su anilla |
+
+## Iteración 3: frontal como antes y flecha aparte (2026-11-24)
+
+| # | Problema | Cambio |
+|---|---|---|
+| 1 | El pictograma (llavero y flecha) no se entendía y alargaba mucho el frontal | Fuera. En su lugar, pieza nueva **Flecha**: flecha doble vertical (meter / sacar) de 24 × 12 mm y 1,6 mm de grosor, que se pega en la cara frontal entre el frontal y la ranura (centro a 66 mm), centrada con 2 pasadores de filamento a ±8 mm. Al ser otra pieza, va en un color que contraste con el cuerpo |
+| 2 | Las medidas del frontal de la iteración 1 eran mejores | El contorno vuelve a ser el de la placa de la pegatina: 33,6 mm de ancho y borde inferior a 2,2 mm. El QR en relieve y su margen blanco de 2 módulos llenan esa zona: módulo de 1,16 mm (QR de 29 mm). El LED de 5,8 mm obliga a subir los LED a 39 mm y el frontal crece 2,4 mm por arriba (llega a 43,5 mm en vez de 41,2) |
+| 3 | QR en otro color | Sigue en relieve, con cambio de filamento manual al empezar la capa 9 (z = 1,6 mm). Instrucciones paso a paso en el README |
+
+Los STL de `stl/` son de la iteración 1: hay que volver a exportarlos.
 
 ## Auditoría automática de imprimibilidad (2026-11-14)
 
