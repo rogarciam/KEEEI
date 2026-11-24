@@ -6,7 +6,7 @@ rodillo del microswitch KW12-3. Un tope en el empujador protege la palanca
 (margen de reposo de 1,5 mm sobre el clic y sobrecarrera de 0,8 mm).
 
 - Fuente: [`carcasa_llaves_esp32.fs`](carcasa_llaves_esp32.fs) (FeatureScript, Onshape)
-- Medidas exteriores con los valores por defecto: unos **47 × 48 × 90 mm** (ancho × fondo × alto, con el frontal)
+- Medidas exteriores con los valores por defecto: unos **47 × 49 × 90 mm** (ancho × fondo × alto, con el frontal)
 - Material de referencia: PETG, boquilla de 0,4 mm, capa de 0,2 mm
 - Montaje: dos ojales en la tapa trasera para colgarla en la pared
 
@@ -45,7 +45,7 @@ Acabados y holguras, bien. Cambios:
 | 2 | Las medidas del frontal de la iteración 1 eran mejores | El contorno vuelve a ser el de la placa de la pegatina: 33,6 mm de ancho y borde inferior a 2,2 mm. El QR en relieve y su margen blanco de 2 módulos llenan esa zona: módulo de 1,16 mm (QR de 29 mm). El LED de 5,8 mm obliga a subir los LED a 39 mm y el frontal crece 2,4 mm por arriba (llega a 43,5 mm en vez de 41,2) |
 | 3 | QR en otro color | Sigue en relieve, con cambio de filamento manual al empezar la capa 9 (z = 1,6 mm). Instrucciones paso a paso en el README |
 
-Los STL de `stl/` son de la iteración 1: hay que volver a exportarlos.
+Los STL de `stl/` son ya de esta iteración (6 piezas, con la flecha).
 
 ## Auditoría automática de imprimibilidad (2026-11-14)
 

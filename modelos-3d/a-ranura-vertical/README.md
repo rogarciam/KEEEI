@@ -6,7 +6,7 @@
 
 *La de toda la vida: se cuelga en la pared y no molesta.*
 
-`6 piezas` · `47 × 48 × 90 mm` · `sin soportes` · `pared`
+`6 piezas` · `47 × 49 × 90 mm` · `sin soportes` · `pared`
 
 </div>
 
@@ -96,4 +96,4 @@ Sobre el cuerpo azul violeta, en blanco se ve de lejos.
 > salido en [docs/calibracion.md](../../docs/calibracion.md): nos sirve para las
 > tres carcasas.
 
-<p align="center"><sub>Otras opciones: <a href="https://github.com/rogarciam/KEEEI/tree/carcasa/b-organica/modelos-3d/b-organica">B · canto rodado</a> · <a href="https://github.com/rogarciam/KEEEI/tree/carcasa/c-mascota/modelos-3d/c-mascota">C · Keko</a></sub></p>
+<p align="center"><sub><a href="https://github.com/rogarciam/KEEEI">← KEEEI</a> · Otras opciones: <a href="https://github.com/rogarciam/KEEEI/tree/carcasa/b-organica/modelos-3d/b-organica">B · canto rodado</a> · <a href="https://github.com/rogarciam/KEEEI/tree/carcasa/c-mascota/modelos-3d/c-mascota">C · Keko</a></sub></p>
