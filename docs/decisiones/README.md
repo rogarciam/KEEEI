@@ -22,6 +22,7 @@ alternativas se descartaron, aunque pase tiempo.
 | [0005](0005-carcasa-a-modular.md) | Carcasa A: dividirla en módulos según la orientación de impresión | Aceptada |
 | [0006](0006-ramas-git-y-onshape.md) | Ramas de git y ramas de Onshape en paralelo | Aceptada |
 | [0007](0007-carcasa-b-organica.md) | Carcasa B: forma de canto rodado partida por el plano del USB | Propuesta |
+| [0008](0008-carcasa-c-mascota.md) | Carcasa C: mascota de sobremesa «Keko» | Propuesta |
 
 ## Plantilla
 
