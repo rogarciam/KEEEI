@@ -1,0 +1,5 @@
+; Copia este fichero a ota.ini y pon la misma contraseña que OTA_PASSWORD en include/secrets.h.
+; Si keeei.local no resuelve en tu red, pon la IP del ESP32 en host.
+[ota]
+host = keeei.local
+password = CAMBIA_ESTA_CONTRASEÑA

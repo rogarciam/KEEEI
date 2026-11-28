@@ -4,6 +4,8 @@
 #include <freertos/FreeRTOS.h>
 #include <freertos/task.h>
 #include <freertos/queue.h>
+#include <ArduinoOTA.h>
+#include <secrets.h>
 #include "SensorManager.h"
 #include "LedManager.h"
 #include "TelegramManager.h"
@@ -14,6 +16,14 @@
 
 #define INTERVALO_RECONEXION 10000U
 #define TIMEOUT_WIFI_INICIO_MS 15000U
+
+// Actualización inalámbrica (OTA): se define en secrets.h, ver docs/compilar.md
+#ifndef OTA_HOSTNAME
+#define OTA_HOSTNAME "keeei"
+#endif
+#ifndef OTA_PASSWORD
+#error "Define OTA_PASSWORD en include/secrets.h (mira secrets.h.example)"
+#endif
 
 typedef enum{
     INICIALIZANDO,
@@ -91,6 +101,33 @@ void Task_Telegram(void *pvParameters)
     }
 }
 
+// Arranca el servidor OTA en cuanto hay wifi y lo atiende en cada vuelta del loop.
+// Durante la subida ArduinoOTA bloquea el loop: los LED se dejan fijos los dos para que se vea.
+static void ota_atender(void)
+{
+    static uint8_t s_ota_iniciado = 0U;
+
+    if(s_ota_iniciado == 0U){
+        if(TelegramManager_is_wifi_connected() == 0U){
+            return;
+        }
+        ArduinoOTA.setHostname(OTA_HOSTNAME);
+        ArduinoOTA.setPassword(OTA_PASSWORD);
+        ArduinoOTA.onStart([](){
+            digitalWrite(GREEN_LED, HIGH);
+            digitalWrite(RED_LED, HIGH);
+        });
+        ArduinoOTA.onError([](ota_error_t error){
+            (void)error;
+            led_manager_set_mode(LED_MODE_BLINKING_BOTH);
+        });
+        ArduinoOTA.begin();
+        s_ota_iniciado = 1U;
+    }
+
+    ArduinoOTA.handle();
+}
+
 void setup() {
     sensor_manager_init(SENSOR_PIN);
     led_manager_init(GREEN_LED, RED_LED);
@@ -125,6 +162,8 @@ void setup() {
 }
 
 void loop() {
+    ota_atender();
+
     sensor_evento_t evento;
     sensor_manager_check_event(&evento);
     switch (s_estado){
@@ -158,9 +197,12 @@ void loop() {
         }
         break;
 
+        // Se compara el nivel (estado filtrado) y no el flanco: si la llave cambió mientras se enviaba el
+        // mensaje anterior, ese flanco ya se consumió en TRAMITANDO_* y, esperándolo, el estado se quedaba
+        // desincronizado (verde sin llave o rojo con llave) hasta el siguiente cambio.
         case LLAVES_PUESTAS:
         {
-            if((evento.evento_detectado != 0U) && (evento.estado_actual == 0U))
+            if(evento.estado_actual == 0U)
             {
                 s_estado = TRAMITANDO_QUITADAS;
             }
@@ -169,7 +211,7 @@ void loop() {
 
         case LLAVES_QUITADAS:
         {
-            if((evento.evento_detectado != 0U) && (evento.estado_actual == 1U))
+            if(evento.estado_actual == 1U)
             {
                 s_estado = TRAMITANDO_PUESTAS;
             }
