@@ -6,7 +6,7 @@
 
 *La de toda la vida: se cuelga en la pared y no molesta.*
 
-`6 piezas` · `47 × 49 × 90 mm` · `sin soportes` · `pared`
+`6 piezas` · `47 × 49 × 90 mm` · `instalada en el cubo` · `pared`
 
 </div>
 
@@ -26,16 +26,17 @@ aparte, tumbado, para que la ranura salga lisa y no haya que tender un puente de
 | | Pieza | Color | Cómo se imprime |
 |:-:|---|---|---|
 | 1 | Cuerpo | azul violeta | cara frontal sobre la cama |
-| 2 | Cartucho del mecanismo | negro | tumbado de lado |
+| 2 | Cartucho del mecanismo | negro | tumbado de lado, **con soportes** |
 | 3 | Frontal con el QR y los LED | blanco + negro | cara trasera sobre la cama; cambio a negro en la capa del QR |
-| 4 | Tapa trasera | negro | cara de la pared sobre la cama |
+| 4 | Tapa trasera | negro | cara de la pared sobre la cama, **con soportes** |
 | 5 | Empujador | blanco | de pie, sobre el extremo de la cola |
 | 6 | Flecha doble (meter / sacar) | blanco | plana |
 
-Ninguna necesita soportes. Lo comprobamos con un script que mira, cara por
-cara, que ninguna baje de 45° y que ningún puente pase de 10 mm. El único aviso
-que queda es el agujero del USB (13,5 mm), que no se puede estrechar porque si
-no la clavija no pasa.
+El modelo está pensado para no necesitar soportes: ninguna cara baja de 45° y
+ningún puente pasa de 10 mm, salvo el agujero del USB (13,5 mm). Aun así, la que
+está en el cubo se imprimió con el **cartucho** y la **tapa trasera** con los
+soportes automáticos del laminador activados, y salieron bien. Si es tu primera
+vez, haz lo mismo; las otras cuatro piezas no los necesitan.
 
 ## Montarla
 
@@ -96,4 +97,4 @@ Sobre el cuerpo azul violeta, en blanco se ve de lejos.
 > salido en [docs/calibracion.md](../../docs/calibracion.md): nos sirve para las
 > tres carcasas.
 
-<p align="center"><sub><a href="https://github.com/rogarciam/KEEEI">← KEEEI</a> · Otras opciones: <a href="https://github.com/rogarciam/KEEEI/tree/carcasa/b-organica/modelos-3d/b-organica">B · canto rodado</a> · <a href="https://github.com/rogarciam/KEEEI/tree/carcasa/c-mascota/modelos-3d/c-mascota">C · Keko</a></sub></p>
+<p align="center"><sub><a href="../../README.md">← KEEEI</a> · Otras opciones: <a href="../b-organica">B · canto rodado</a> · <a href="../c-mascota">C · Keko</a></sub></p>

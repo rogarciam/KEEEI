@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/img/carcasa-a.gif" width="320" alt="KEEEI girando y despiezándose">
+<img src="modelos-3d/a-ranura-vertical/img/carcasa-a.gif" width="320" alt="Carcasa de KEEEI girando y despiezándose">
 
 # KEEEI
 
@@ -8,7 +8,6 @@
 
 [![Canal de Telegram](https://img.shields.io/badge/canal-Telegram-26A5E4?logo=telegram)](https://t.me/+d0Bn9vQw8NdlMzM0)
 [![PlatformIO](https://img.shields.io/badge/PlatformIO-ESP32-orange?logo=platformio)](docs/compilar.md)
-[![Impresión 3D](https://img.shields.io/badge/carcasa-sin%20soportes-3A3FD0)](#las-carcasas)
 
 </div>
 
@@ -19,6 +18,10 @@ el canal de Telegram se actualiza solo y muestra un único mensaje, el último:
 | Llaves dentro | Llaves fuera |
 |:---:|:---:|
 | 🟢 **Hay alguien en el cubo.** | 🔴 **No hay nadie en el cubo.** |
+
+<!-- FOTO DEL CUBO: cuando esté, descomenta y ajusta el nombre del archivo.
+<p align="center"><img src="docs/img/instalado.jpg" width="480" alt="KEEEI colgado en la pared del cubo"></p>
+-->
 
 ## Cómo funciona
 
@@ -32,44 +35,63 @@ avisa si algo ha cambiado de verdad.
 | Verde o rojo parpadeando rápido | Enviando el aviso |
 | Los dos parpadeando rápido | Sin wifi o sin Telegram, reintentando |
 | Los dos parpadeando lento | Arrancando |
+| Los dos encendidos fijos | Recibiendo firmware nuevo por wifi |
 
-## Las carcasas
+## La carcasa
 
-Hay tres diseños en estudio, cada uno en su rama. Comparten electrónica y el
-mismo **cartucho** con la ranura y el microswitch, que se imprime aparte para
-poder recalibrarlo sin reimprimir la caja. Todos se imprimen sin soportes, en
-piezas de colores que se pegan.
+La que está colgada en el cubo es la **A · Ranura vertical**: una caja de pared
+de 47 × 49 × 90 mm en 6 piezas. El mecanismo va en un cartucho aparte, así que
+si el llavero no hace clic reimprimes solo esa pieza.
+
+➡️ [Piezas, impresión y montaje de la carcasa A](modelos-3d/a-ranura-vertical)
+
+### Otras dos opciones
+
+Durante el diseño salieron otras dos. Usan la misma electrónica y el mismo
+cartucho, pero **no se han impreso todavía**.
 
 <table>
 <tr>
-<td align="center" width="33%"><img src="docs/img/carcasa-a.gif" height="200"><br><b>A · Ranura vertical</b><br>De pared, sobria · 6 piezas<br><a href="https://github.com/rogarciam/KEEEI/tree/carcasa/a-ranura-vertical/modelos-3d/a-ranura-vertical">ver la carcasa</a></td>
-<td align="center" width="33%"><img src="docs/img/carcasa-b.gif" height="200"><br><b>B · Canto rodado</b><br>De pared, orgánica · 6 piezas<br><a href="https://github.com/rogarciam/KEEEI/tree/carcasa/b-organica/modelos-3d/b-organica">ver la carcasa</a></td>
-<td align="center" width="33%"><img src="docs/img/carcasa-c.gif" height="200"><br><b>C · Keko</b><br>De mesa, un robotito · 9 piezas<br><a href="https://github.com/rogarciam/KEEEI/tree/carcasa/c-mascota/modelos-3d/c-mascota">ver la carcasa</a></td>
+<td align="center" width="50%"><img src="modelos-3d/b-organica/img/carcasa-b.gif" height="200" alt="Carcasa B"><br><b>B · Canto rodado</b><br>De pared, con forma de piedra de río · 6 piezas<br><a href="modelos-3d/b-organica">ver la carcasa</a></td>
+<td align="center" width="50%"><img src="modelos-3d/c-mascota/img/carcasa-c.gif" height="200" alt="Carcasa C"><br><b>C · Keko</b><br>De mesa, un robotito que se come las llaves · 9 piezas<br><a href="modelos-3d/c-mascota">ver la carcasa</a></td>
 </tr>
 </table>
 
-Cada carcasa trae su modelo paramétrico de Onshape, los STL y las
-instrucciones de impresión y montaje.
+## Hazte uno
 
-## Montar uno
+¿Quieres uno para tu asociación, tu piso o tu taller? Esto es todo lo que hace
+falta, en orden:
 
-1. **Electrónica:** microswitch al GPIO 19, LED verde al 25 y rojo al 26
-   ([hardware](docs/hardware.md)).
-2. **Telegram:** añade el bot al canal como administrador y apunta el `chat_id`
+1. **Compra el material.** Un ESP32, un microswitch de rodillo, dos LED, una
+   perfboard pequeña y unos tornillos. La lista completa está en
+   [hardware](docs/hardware.md).
+2. **Imprime la carcasa.** Elige una de las tres. Cada una trae los STL, cómo
+   orientar cada pieza y si necesita soportes.
+3. **Suelda la electrónica.** Microswitch al GPIO 19, LED verde al 25 y rojo
+   al 26. Dónde va cada cosa dentro de la caja: [hardware](docs/hardware.md).
+4. **Crea el canal de Telegram** y añade tu bot como administrador
    ([telegram](docs/telegram.md)).
-3. **Claves:** copia `include/secrets.h.example` a `include/secrets.h` y
-   rellénalo. Está en `.gitignore`: no se sube nunca.
-4. **Firmware:** `pio run -t upload` ([compilar](docs/compilar.md)).
-5. **Carcasa:** elige una de las tres, imprime y monta.
+5. **Pon tus claves.** Copia `include/secrets.h.example` a `include/secrets.h`
+   y rellena el wifi, el token y el `chat_id`. Está en `.gitignore`, así que no
+   se sube nunca.
+6. **Carga el firmware.** La primera vez por USB; después ya puedes
+   actualizarlo por wifi ([compilar](docs/compilar.md)).
+7. **Móntalo y cuélgalo.** Mete y saca las llaves un par de veces y comprueba
+   que el canal cambia.
 
-## Más
+Si te atascas, la tabla de [*Si algo va mal*](docs/compilar.md#si-algo-va-mal)
+cubre los fallos típicos. Y si lo montas, cuéntanos cómo te salieron las piezas
+en [calibracion.md](docs/calibracion.md): nos ayuda a ajustar las holguras.
 
-- [docs/decisiones](docs/decisiones/README.md): por qué está hecho así, una
-  ficha por decisión.
-- [docs/calibracion.md](docs/calibracion.md): si imprimes una carcasa, apunta
-  aquí cómo te ha salido.
-- [docs/poster](docs/poster/README.md): pósteres A3 con el QR del canal.
-- [CONTRIBUTING.md](CONTRIBUTING.md): cómo proponer cambios.
+## El repositorio
+
+| Carpeta | Qué hay |
+|---|---|
+| `src/`, `include/`, `platformio.ini` | El firmware ([cómo está hecho](docs/firmware.md)) |
+| `modelos-3d/` | Las tres carcasas (modelo de Onshape, STL e instrucciones) y los scripts de render |
+| `docs/` | Hardware, Telegram, compilar, [decisiones](docs/decisiones/README.md) y [pósteres](docs/poster/README.md) |
+
+¿Quieres proponer un cambio? Mira [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Licencia pendiente: la propuesta es MIT para el firmware y CC BY-SA 4.0 para
 modelos y documentación ([ADR 0004](docs/decisiones/0004-licencias.md)). El

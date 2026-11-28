@@ -15,9 +15,9 @@ rodillo del microswitch KW12-3. Un tope en el empujador protege la palanca
 | Pieza | Color sugerido | Orientación | ¿Soportes? |
 |---|---|---|---|
 | Cuerpo | Azul eléctrico | Cara frontal sobre la cama | No |
-| Cartucho mecanismo | Azul o blanco | Tumbado sobre su costado izquierdo | No (puentes ≤ 6,2 mm) |
+| Cartucho mecanismo | Azul o blanco | Tumbado sobre su costado izquierdo | Pensado sin (puentes ≤ 6,2 mm); la instalada se imprimió con soportes automáticos |
 | Frontal | Blanco | Cara trasera sobre la cama (cara vista arriba) | No |
-| Tapa trasera | Azul eléctrico | Cara de pared sobre la cama | No |
+| Tapa trasera | Azul eléctrico | Cara de pared sobre la cama | Pensada sin; la instalada se imprimió con soportes automáticos |
 | Empujador | Cualquiera | De pie, sobre el extremo de la cola (tope con bisel de 45°) | No |
 
 **Montaje:** 1) insertos M3 en el cuerpo; 2) empujador en la guía y switch

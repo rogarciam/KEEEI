@@ -1,6 +1,6 @@
 # 0006. Ramas de git y ramas de Onshape en paralelo
 
-- Estado: Aceptada
+- Estado: Aceptada en lo de Onshape; la parte de git, sustituida por [0009](0009-carcasas-en-carpetas.md)
 - Fecha: 2026-11-14
 
 ## Contexto
@@ -15,7 +15,7 @@ repositorio como en el documento de Onshape «KEEI», sin pisarse.
 | B | `carcasa/b-organica` | `Carcasa B` | Versión V3 |
 | C | `carcasa/c-mascota` | `Carcasa C` | Versión V3 |
 
-- **V3** («Carcasa A modular 5 piezas») corresponde al commit `49b8041`.
+- **V3** («Carcasa A modular 5 piezas») corresponde al commit «docs(carcasa-a): captura de la carcasa de 5 piezas en Onshape».
 - **V2** guarda la carcasa A de 3 piezas, antes de la ADR 0005.
 - El código fuente es el FeatureScript del repositorio. Onshape se actualiza
   desde él, nunca al revés, para que git sea la fuente de la verdad.

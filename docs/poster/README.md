@@ -14,8 +14,8 @@ editable (se abre en Inkscape o Figma) y el **PNG** es solo una vista previa.
 
 ## Cómo se hacen
 
-1. **Render** de la carcasa en su postura, con el llavero entrando, en la rama
-   de cada carcasa:
+1. **Render** de la carcasa en su postura, con el llavero entrando, a partir
+   de la carpeta `stl/` de cada carcasa:
    ```bash
    blender -b --python modelos-3d/render/poster_render.py -- <carpeta stl> render-a.png a
    ```

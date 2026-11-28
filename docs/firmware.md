@@ -13,24 +13,19 @@ cabeceras llevan `extern "C"` para que los dos mundos se entiendan.
 
 ## La máquina de estados
 
-```mermaid
-stateDiagram-v2
-    [*] --> INICIALIZANDO
-    INICIALIZANDO --> REPOSO: wifi conectado
-    INICIALIZANDO --> ERROR: 15 s sin wifi
-    REPOSO --> LLAVES_PUESTAS: sensor = 1 = NVS
-    REPOSO --> LLAVES_QUITADAS: sensor = 0 = NVS
-    REPOSO --> TRAMITANDO_PUESTAS: sensor = 1 ≠ NVS
-    REPOSO --> TRAMITANDO_QUITADAS: sensor = 0 ≠ NVS
-    LLAVES_PUESTAS --> TRAMITANDO_QUITADAS: sacan las llaves
-    LLAVES_QUITADAS --> TRAMITANDO_PUESTAS: meten las llaves
-    TRAMITANDO_PUESTAS --> LLAVES_PUESTAS: Telegram OK, guarda 1 en NVS
-    TRAMITANDO_QUITADAS --> LLAVES_QUITADAS: Telegram OK, guarda 0 en NVS
-    TRAMITANDO_PUESTAS --> ERROR: sin wifi o falla el envío
-    TRAMITANDO_QUITADAS --> ERROR: sin wifi o falla el envío
-    ERROR --> REPOSO: vuelve el wifi o pasan 10 s tras un fallo de Telegram
-    ERROR --> [*]: 5 reintentos de wifi sin éxito, esp_restart()
-```
+Cada vuelta de `loop()` mira el sensor y hace lo que toca según el estado:
+
+| Estado | Qué hace | Pasa a |
+|---|---|---|
+| `INICIALIZANDO` | Espera al wifi (los dos LED lentos) | `REPOSO` al conectar; `ERROR` si tarda más de 15 s |
+| `REPOSO` | Compara el sensor con el último estado guardado en la NVS | `LLAVES_*` si coinciden; `TRAMITANDO_*` si no |
+| `LLAVES_PUESTAS` / `LLAVES_QUITADAS` | LED fijo. Espera a que el sensor diga lo contrario | `TRAMITANDO_*` del estado contrario |
+| `TRAMITANDO_PUESTAS` / `TRAMITANDO_QUITADAS` | Encola el mensaje y parpadea mientras se envía | `LLAVES_*` si Telegram confirma (y lo guarda en la NVS); `ERROR` si falla |
+| `ERROR` | Los dos LED rápidos. Reintenta el wifi cada 10 s | `REPOSO` cuando se recupera; reinicia el ESP32 tras 5 intentos de wifi |
+
+En `LLAVES_*` se compara el **nivel** del sensor, no el cambio: si alguien mete
+y saca las llaves mientras se envía el mensaje anterior, al terminar se ve que
+no coinciden y se manda el aviso correcto.
 
 Detalles que conviene saber antes de tocar nada:
 

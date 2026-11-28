@@ -1,6 +1,6 @@
 # 0003. Una rama por opción de carcasa
 
-- Estado: Aceptada
+- Estado: Sustituida por [0009](0009-carcasas-en-carpetas.md)
 - Fecha: 2026-11-14
 
 ## Contexto
