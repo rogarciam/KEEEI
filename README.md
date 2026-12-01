@@ -19,9 +19,7 @@ el canal de Telegram se actualiza solo y muestra un único mensaje, el último:
 |:---:|:---:|
 | 🟢 **Hay alguien en el cubo.** | 🔴 **No hay nadie en el cubo.** |
 
-<!-- FOTO DEL CUBO: cuando esté, descomenta y ajusta el nombre del archivo.
-<p align="center"><img src="docs/img/instalado.jpg" width="480" alt="KEEEI colgado en la pared del cubo"></p>
--->
+<p align="center"><img src="docs/img/instalado.jpg" width="420" alt="KEEEI colgado en la pared del cubo, con las llaves dentro y el LED verde encendido"><br><sub>El de verdad, en el cubo (QR tapado).</sub></p>
 
 ## Cómo funciona
 
@@ -90,6 +88,12 @@ en [calibracion.md](docs/calibracion.md): nos ayuda a ajustar las holguras.
 | `src/`, `include/`, `platformio.ini` | El firmware ([cómo está hecho](docs/firmware.md)) |
 | `modelos-3d/` | Las tres carcasas (modelo de Onshape, STL e instrucciones) y los scripts de render |
 | `docs/` | Hardware, Telegram, compilar, [decisiones](docs/decisiones/README.md) y [pósteres](docs/poster/README.md) |
+
+## Lo que he aprendido
+
+RTOS, máquinas de estados, OTA, NVS, HTTPS, soldadura y diseño para impresión
+3D, ordenado según el [Embedded Engineering Roadmap](https://github.com/m3y54m/Embedded-Engineering-Roadmap):
+[docs/aprendizajes.md](docs/aprendizajes.md).
 
 ¿Quieres proponer un cambio? Mira [CONTRIBUTING.md](CONTRIBUTING.md).
 
