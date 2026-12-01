@@ -1,104 +1,120 @@
 <div align="center">
 
-<img src="modelos-3d/a-ranura-vertical/img/carcasa-a.gif" width="320" alt="Carcasa de KEEEI girando y despiezándose">
+<img src="modelos-3d/a-ranura-vertical/img/carcasa-a.gif" width="320" alt="KEEEI enclosure spinning and exploding into its parts">
 
 # KEEEI
 
-**¿Hay alguien en el cubo?** Pregúntaselo a las llaves.
+**Is anyone in the room?** Ask the keys.
 
-[![Canal de Telegram](https://img.shields.io/badge/canal-Telegram-26A5E4?logo=telegram)](https://t.me/+d0Bn9vQw8NdlMzM0)
+[![Telegram channel](https://img.shields.io/badge/channel-Telegram-26A5E4?logo=telegram)](https://t.me/+d0Bn9vQw8NdlMzM0)
 [![PlatformIO](https://img.shields.io/badge/PlatformIO-ESP32-orange?logo=platformio)](docs/compilar.md)
+
+**English** · [Español](README.es.md)
 
 </div>
 
-KEEEI es el llavero conectado del cubo de la IEEE SB Unizar. Quien abre deja
-las llaves en la ranura y quien se va se las lleva. Cada vez que entran o salen,
-el canal de Telegram se actualiza solo y muestra un único mensaje, el último:
+KEEEI is the connected key holder of the IEEE Student Branch room at the
+University of Zaragoza (*el cubo*). Whoever opens the room drops the keys into
+the slot, and whoever leaves takes them. Every time the keys go in or out, a
+Telegram channel updates itself and shows a single message, the latest one:
 
-| Llaves dentro | Llaves fuera |
+| Keys in | Keys out |
 |:---:|:---:|
-| 🟢 **Hay alguien en el cubo.** | 🔴 **No hay nadie en el cubo.** |
+| 🟢 **Hay alguien en el cubo.** *(Someone is in the room.)* | 🔴 **No hay nadie en el cubo.** *(Nobody is in the room.)* |
 
-<p align="center"><img src="docs/img/instalado.jpg" width="420" alt="KEEEI colgado en la pared del cubo, con las llaves dentro y el LED verde encendido"><br><sub>El de verdad, en el cubo (QR tapado).</sub></p>
+<p align="center"><img src="docs/img/instalado.jpg" width="420" alt="KEEEI mounted on the wall of the room, keys in and green LED on"><br><sub>The real one, on the wall (QR code hidden).</sub></p>
 
-## Cómo funciona
+## How it works
 
-Un ESP32 lee un microswitch que pisa el llavero y publica el estado en el canal.
-Guarda el último estado en flash, así que tras un corte de luz o de wifi solo
-avisa si algo ha cambiado de verdad.
+An ESP32 reads a microswitch pressed by the key fob and posts the state to the
+channel. It stores the last confirmed state in flash, so after a power or Wi-Fi
+outage it only posts if something actually changed.
 
-| LED | Significa |
+| LED | Meaning |
 |---|---|
-| Verde o rojo fijo | Llaves dentro o fuera, aviso enviado |
-| Verde o rojo parpadeando rápido | Enviando el aviso |
-| Los dos parpadeando rápido | Sin wifi o sin Telegram, reintentando |
-| Los dos parpadeando lento | Arrancando |
-| Los dos encendidos fijos | Recibiendo firmware nuevo por wifi |
+| Solid green or red | Keys in or out, message delivered |
+| Fast blinking green or red | Sending the message |
+| Both blinking fast | No Wi-Fi or Telegram unreachable, retrying |
+| Both blinking slowly | Booting |
+| Both solid | Receiving new firmware over Wi-Fi |
 
-## La carcasa
+Under the hood:
 
-La que está colgada en el cubo es la **A · Ranura vertical**: una caja de pared
-de 47 × 49 × 90 mm en 6 piezas. El mecanismo va en un cartucho aparte, así que
-si el llavero no hace clic reimprimes solo esa pieza.
+- **FreeRTOS:** the HTTPS request blocks for 1–2 s, so it runs in its own task
+  on core 0. The main loop keeps reading the sensor and driving the LEDs, and
+  hands messages over through a queue.
+- **State machine:** non-blocking, in `loop()`. It compares the *level* of the
+  debounced sensor, not its edges, so a change that happens while a message is
+  being sent is never lost.
+- **Persistence:** the last delivered state lives in NVS and is written only
+  after Telegram confirms delivery.
+- **OTA updates:** password-protected over-the-air firmware updates, using the
+  ESP32's two application partitions.
+- **HTTPS:** TLS against the Telegram Bot API with root certificate validation.
 
-➡️ [Piezas, impresión y montaje de la carcasa A](modelos-3d/a-ranura-vertical)
+## The enclosure
 
-### Otras dos opciones
+The one on the wall is **A · Vertical slot**: a 47 × 49 × 90 mm wall-mounted
+box in 6 parts, designed parametrically in Onshape (FeatureScript) for FDM
+printing. The mechanism lives in a separate cartridge, so if the key fob does
+not click you only reprint that part.
 
-Durante el diseño salieron otras dos. Usan la misma electrónica y el mismo
-cartucho, pero **no se han impreso todavía**.
+➡️ [Parts, printing and assembly of enclosure A](modelos-3d/a-ranura-vertical) *(in Spanish)*
+
+### Two other options
+
+Two more designs came up along the way. They use the same electronics and the
+same cartridge, but **have not been printed yet**.
 
 <table>
 <tr>
-<td align="center" width="50%"><img src="modelos-3d/b-organica/img/carcasa-b.gif" height="200" alt="Carcasa B"><br><b>B · Canto rodado</b><br>De pared, con forma de piedra de río · 6 piezas<br><a href="modelos-3d/b-organica">ver la carcasa</a></td>
-<td align="center" width="50%"><img src="modelos-3d/c-mascota/img/carcasa-c.gif" height="200" alt="Carcasa C"><br><b>C · Keko</b><br>De mesa, un robotito que se come las llaves · 9 piezas<br><a href="modelos-3d/c-mascota">ver la carcasa</a></td>
+<td align="center" width="50%"><img src="modelos-3d/b-organica/img/carcasa-b.gif" height="200" alt="Enclosure B"><br><b>B · River stone</b><br>Wall-mounted, organic shape · 6 parts<br><a href="modelos-3d/b-organica">see the enclosure</a></td>
+<td align="center" width="50%"><img src="modelos-3d/c-mascota/img/carcasa-c.gif" height="200" alt="Enclosure C"><br><b>C · Keko</b><br>Desktop robot that eats your keys · 9 parts<br><a href="modelos-3d/c-mascota">see the enclosure</a></td>
 </tr>
 </table>
 
-## Hazte uno
+## Build your own
 
-¿Quieres uno para tu asociación, tu piso o tu taller? Esto es todo lo que hace
-falta, en orden:
+Want one for your club, flat or workshop? This is everything you need, in
+order. The detailed guides are in Spanish.
 
-1. **Compra el material.** Un ESP32, un microswitch de rodillo, dos LED, una
-   perfboard pequeña y unos tornillos. La lista completa está en
-   [hardware](docs/hardware.md).
-2. **Imprime la carcasa.** Elige una de las tres. Cada una trae los STL, cómo
-   orientar cada pieza y si necesita soportes.
-3. **Suelda la electrónica.** Microswitch al GPIO 19, LED verde al 25 y rojo
-   al 26. Dónde va cada cosa dentro de la caja: [hardware](docs/hardware.md).
-4. **Crea el canal de Telegram** y añade tu bot como administrador
+1. **Get the parts.** An ESP32, a roller microswitch, two LEDs, a small
+   perfboard and a few screws. Full list in [hardware](docs/hardware.md).
+2. **Print an enclosure.** Pick one of the three. Each comes with STL files,
+   print orientation for every part and whether it needs supports.
+3. **Solder the electronics.** Microswitch to GPIO 19, green LED to 25, red
+   LED to 26. Where everything goes inside the box: [hardware](docs/hardware.md).
+4. **Create the Telegram channel** and add your bot as an administrator
    ([telegram](docs/telegram.md)).
-5. **Pon tus claves.** Copia `include/secrets.h.example` a `include/secrets.h`
-   y rellena el wifi, el token y el `chat_id`. Está en `.gitignore`, así que no
-   se sube nunca.
-6. **Carga el firmware.** La primera vez por USB; después ya puedes
-   actualizarlo por wifi ([compilar](docs/compilar.md)).
-7. **Móntalo y cuélgalo.** Mete y saca las llaves un par de veces y comprueba
-   que el canal cambia.
+5. **Add your secrets.** Copy `include/secrets.h.example` to
+   `include/secrets.h` and fill in the Wi-Fi, bot token, `chat_id` and OTA
+   password. It is in `.gitignore`, so it is never committed.
+6. **Flash the firmware.** The first time over USB; after that you can update
+   it over Wi-Fi ([build and flash](docs/compilar.md)).
+7. **Assemble and mount it.** Put the keys in and out a couple of times and
+   check that the channel changes.
 
-Si te atascas, la tabla de [*Si algo va mal*](docs/compilar.md#si-algo-va-mal)
-cubre los fallos típicos. Y si lo montas, cuéntanos cómo te salieron las piezas
-en [calibracion.md](docs/calibracion.md): nos ayuda a ajustar las holguras.
+If you get stuck, the troubleshooting table in
+[docs/compilar.md](docs/compilar.md#si-algo-va-mal) covers the usual problems.
 
-## El repositorio
+## Repository layout
 
-| Carpeta | Qué hay |
+| Folder | Contents |
 |---|---|
-| `src/`, `include/`, `platformio.ini` | El firmware ([cómo está hecho](docs/firmware.md)) |
-| `modelos-3d/` | Las tres carcasas (modelo de Onshape, STL e instrucciones) y los scripts de render |
-| `docs/` | Hardware, Telegram, compilar, [decisiones](docs/decisiones/README.md) y [pósteres](docs/poster/README.md) |
+| `src/`, `include/`, `platformio.ini` | Firmware ([how it works](docs/firmware.md)) |
+| `modelos-3d/` | The three enclosures (Onshape source, STL files and instructions) and render scripts |
+| `docs/` | Hardware, Telegram, build, [design decisions](docs/decisiones/README.md) and [posters](docs/poster/README.md) |
 
-## Lo que he aprendido
+## What I learned
 
-RTOS, máquinas de estados, OTA, NVS, HTTPS, soldadura y diseño para impresión
-3D, ordenado según el [Embedded Engineering Roadmap](https://github.com/m3y54m/Embedded-Engineering-Roadmap):
-[docs/aprendizajes.md](docs/aprendizajes.md).
+RTOS, state machines, OTA, NVS, HTTPS, soldering and design for 3D printing,
+mapped to the [Embedded Engineering Roadmap](https://github.com/m3y54m/Embedded-Engineering-Roadmap):
+[docs/aprendizajes.md](docs/aprendizajes.md) *(in Spanish)*.
 
-¿Quieres proponer un cambio? Mira [CONTRIBUTING.md](CONTRIBUTING.md).
+Want to propose a change? See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Licencia pendiente: la propuesta es MIT para el firmware y CC BY-SA 4.0 para
-modelos y documentación ([ADR 0004](docs/decisiones/0004-licencias.md)). El
-nombre y el logo de IEEE son marcas registradas.
+License pending: the proposal is MIT for the firmware and CC BY-SA 4.0 for
+models and documentation ([ADR 0004](docs/decisiones/0004-licencias.md)). The
+IEEE name and logo are registered trademarks.
 
-<div align="center"><sub>Hecho en la IEEE Student Branch de la Universidad de Zaragoza.</sub></div>
+<div align="center"><sub>Made at the IEEE Student Branch of the University of Zaragoza.</sub></div>
