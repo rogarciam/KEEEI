@@ -99,8 +99,11 @@ RTOS, máquinas de estados, OTA, NVS, HTTPS, soldadura y diseño para impresión
 
 ¿Quieres proponer un cambio? Mira [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Licencia pendiente: la propuesta es MIT para el firmware y CC BY-SA 4.0 para
-modelos y documentación ([ADR 0004](docs/decisiones/0004-licencias.md)). El
-nombre y el logo de IEEE son marcas registradas.
+## Licencia
+
+El firmware está bajo [MIT](LICENSE). Los modelos 3D, pósteres y
+documentación, bajo [CC BY-SA 4.0](LICENSE-CC-BY-SA.md). El nombre y el logo
+de IEEE son marcas registradas de IEEE y ninguna de las dos licencias los
+cubre.
 
 <div align="center"><sub>Hecho en la IEEE Student Branch de la Universidad de Zaragoza.</sub></div>

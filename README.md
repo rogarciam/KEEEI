@@ -113,8 +113,10 @@ mapped to the [Embedded Engineering Roadmap](https://github.com/m3y54m/Embedded-
 
 Want to propose a change? See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-License pending: the proposal is MIT for the firmware and CC BY-SA 4.0 for
-models and documentation ([ADR 0004](docs/decisiones/0004-licencias.md)). The
-IEEE name and logo are registered trademarks.
+## License
+
+Firmware under the [MIT License](LICENSE). 3D models, posters and
+documentation under [CC BY-SA 4.0](LICENSE-CC-BY-SA.md). The IEEE name and
+logo are registered trademarks of IEEE and are not covered by either license.
 
 <div align="center"><sub>Made at the IEEE Student Branch of the University of Zaragoza.</sub></div>
