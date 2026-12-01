@@ -117,9 +117,10 @@ static void ota_atender(void)
             digitalWrite(GREEN_LED, HIGH);
             digitalWrite(RED_LED, HIGH);
         });
+        // Si la subida falla, el firmware viejo sigue en marcha: REPOSO vuelve a poner el LED según el sensor
         ArduinoOTA.onError([](ota_error_t error){
             (void)error;
-            led_manager_set_mode(LED_MODE_BLINKING_BOTH);
+            s_estado = REPOSO;
         });
         ArduinoOTA.begin();
         s_ota_iniciado = 1U;
