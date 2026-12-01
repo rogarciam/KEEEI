@@ -126,10 +126,18 @@ static void ota_atender(void)
         s_ota_iniciado = 1U;
     }
 
+    // La IP por el puerto serie cada 10 s, por si la red no resuelve OTA_HOSTNAME.local
+    static uint32_t s_ultimo_aviso_ms = 0U;
+    if((millis() - s_ultimo_aviso_ms) >= 10000U){
+        s_ultimo_aviso_ms = millis();
+        Serial.printf("KEEEI OTA: %s.local  IP %s\n", OTA_HOSTNAME, WiFi.localIP().toString().c_str());
+    }
+
     ArduinoOTA.handle();
 }
 
 void setup() {
+    Serial.begin(115200);
     sensor_manager_init(SENSOR_PIN);
     led_manager_init(GREEN_LED, RED_LED);
     TelegramManager_init();
