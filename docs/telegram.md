@@ -30,9 +30,27 @@ El texto para fijar en el canal, con instrucciones y contacto, está en
 [telegram/mensaje-fijado.md](telegram/mensaje-fijado.md). El firmware solo
 borra sus propios mensajes, así que el fijado no se toca.
 
+## Que solo escriba el bot
+
+El ESP32 no lee el canal: solo publica y borra su propio mensaje anterior,
+cuyo id guarda en la NVS. Lo que escriba otra persona no le afecta, pero
+ensucia el canal. Para que nadie más pueda escribir:
+
+- Tiene que ser un **canal**, no un grupo. En un canal solo publican los
+  administradores; en un grupo escribe cualquiera.
+- **Sin comentarios:** *Editar canal → Comentarios* desactivado (o sin grupo
+  de discusión vinculado). Si los dejas activos, la gente puede responder a
+  cada aviso.
+- **Administradores, los justos:** tú y el bot. Al bot dale solo *Publicar
+  mensajes* y *Eliminar mensajes de otros*; nada de *Añadir administradores*.
+- **El token del bot es la llave:** quien lo tenga puede publicar como el bot.
+  Está en `include/secrets.h` (que no se sube) y dentro del firmware del
+  ESP32. Si se filtra, revócalo en @BotFather con `/revoke` y vuelve a
+  flashear con el nuevo.
+
 ## Certificado
 
-`secrets.h.example` trae el certificado raíz de Baltimore, que caducó en mayo de
-2025. Si la conexión HTTPS falla, usa el `TELEGRAM_CERTIFICATE_ROOT` que trae la
-librería UniversalTelegramBot (`TelegramCertificate.h`) o el certificado raíz
-actual de `api.telegram.org`.
+El certificado raíz de `api.telegram.org` lo pone la librería
+UniversalTelegramBot (`TelegramCertificate.h`). Si un día Telegram cambia de
+autoridad y la conexión HTTPS empieza a fallar, actualiza la librería
+(`pio pkg update`) y vuelve a compilar.

@@ -31,6 +31,25 @@ Mientras se sube, los dos LED se quedan fijos encendidos; al terminar se
 reinicia solo. Si el router aísla a los clientes entre sí (pasa en algunas
 redes de invitados o eduroam), la OTA no llega y hay que usar el USB.
 
+### Quién puede actualizarlo y cómo de seguro es
+
+- **Por wifi** hacen falta dos cosas: estar en la **misma red** que el ESP32 y
+  saber la **contraseña OTA**. La contraseña no viaja en claro: el ESP32 manda
+  un reto aleatorio y el ordenador responde con un MD5 de la contraseña y ese
+  reto. Con una contraseña larga y aleatoria, adivinarla no es práctico.
+- **El firmware viaja sin cifrar ni firmar.** El ESP32 comprueba que ha llegado
+  entero, pero no quién lo ha hecho. Por eso la contraseña es lo único que
+  protege la OTA: no la subas al repo ni la compartas por el canal.
+- **Por USB no hay contraseña.** Quien desenchufe el cable y conecte un
+  portátil puede cargar otro firmware o leer la flash, incluidos el wifi y el
+  token del bot. Protegerlo de verdad exige *secure boot* y *flash
+  encryption*, que queman eFuses y no tienen vuelta atrás; para un llavero no
+  compensa. La defensa real es que esté en un sitio vigilado.
+- **Para que otra persona lo mantenga** necesita el repositorio, su propio
+  `include/secrets.h` con los mismos valores (wifi, token, `chat_id` y
+  contraseña OTA, porque todo va dentro del firmware) y su `ota.ini`. Pásaselos
+  en privado, nunca por el canal ni por GitHub.
+
 ## Si algo va mal
 
 | Síntoma | Lo más probable |
