@@ -55,8 +55,8 @@ Con la OTA se compila desde VS Code y se sube por wifi. El ESP32 escribe el
 firmware nuevo en la otra partición de aplicación y solo arranca desde ella si
 ha llegado entera.
 
-> Estado: la OTA está programada y compila, pero falta probarla en el aparato
-> instalado. Antes hay que cargarlo una vez por USB.
+Probada en el aparato instalado: subida por wifi, segunda subida para
+deshacerla, contraseña incorrecta rechazada y el ESP32 sigue en marcha.
 
 ## Lo siguiente, si quisiera seguir
 

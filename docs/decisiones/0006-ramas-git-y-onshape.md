@@ -4,8 +4,8 @@
 - Fecha: 2026-11-14
 
 ## Contexto
-Las carcasas B y C se van a diseñar en paralelo, a partir de la A modular, con
-un subagente cada una. Cada opción necesita su línea de trabajo tanto en el
+Las carcasas B y C se van a diseñar en paralelo, a partir de la A modular.
+Cada opción necesita su línea de trabajo tanto en el
 repositorio como en el documento de Onshape «KEEI», sin pisarse.
 
 ## Decisión
