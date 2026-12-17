@@ -24,6 +24,7 @@ alternativas se descartaron, aunque pase tiempo.
 | [0007](0007-carcasa-b-organica.md) | Carcasa B: forma de canto rodado partida por el plano del USB | Propuesta |
 | [0008](0008-carcasa-c-mascota.md) | Carcasa C: mascota de sobremesa «Keko» | Propuesta |
 | [0009](0009-carcasas-en-carpetas.md) | Las carcasas en carpetas de `main`, sin ramas | Aceptada |
+| [0010](0010-estado-en-la-web.md) | Estado del taller en la cabecera de ieeesbuz.es | Propuesta |
 
 ## Plantilla
 

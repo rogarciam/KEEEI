@@ -9,6 +9,7 @@ cabeceras llevan `extern "C"` para que los dos mundos se entiendan.
 | `SensorManager` | Lee el microswitch por sondeo, con antirrebote de 80 ms, y guarda o lee el último estado en la NVS |
 | `LedManager` | Gestiona los LED sin bloquear: fijo, parpadeo rápido (5 Hz) y lento (1 Hz) |
 | `TelegramManager` | Wifi y HTTPS. Antes de publicar borra el mensaje anterior, cuyo id también guarda en la NVS |
+| `WebManager` | Opcional. Envía el estado a la cabecera de ieeesbuz.es desde su propia tarea |
 | `main.cpp` | La máquina de estados en `loop()` y una tarea de FreeRTOS que envía los mensajes |
 
 ## La máquina de estados
@@ -42,6 +43,21 @@ Detalles que conviene saber antes de tocar nada:
 - **Sin ISR.** Antes el sensor iba por interrupción; ahora se lee por sondeo
   con antirrebote de 80 ms, que con un microswitch de rodillo es más
   predecible.
+
+## El estado en la web
+
+Con `WEB_URL` y `WEB_CLAVE` en `secrets.h`, la cabecera de
+[ieeesbuz.es](https://ieeesbuz.es) muestra «Taller abierto» o «Taller cerrado».
+El motivo está en la [ADR 0010](decisiones/0010-estado-en-la-web.md).
+
+- **Qué envía:** un `POST` con `1` (llaves puestas) o `0`, al cambiar y cada
+  5 minutos. Si falla, lo repite a los 30 segundos. La web da el estado por
+  perdido a los 15 minutos sin noticias.
+- **No toca la máquina de estados.** `loop()` le pasa el sensor ya filtrado y
+  una tarea aparte hace el envío. Si la web falla, ni Telegram ni los LED se
+  enteran; por el puerto serie sale el código HTTP.
+- **Dos conexiones TLS a la vez** ocupan unos 90 kB. Con menos de 100 kB libres,
+  el envío a la web se deja para el siguiente intento.
 
 ## Pines
 

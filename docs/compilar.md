@@ -47,8 +47,15 @@ redes de invitados o eduroam), la OTA no llega y hay que usar el USB.
   compensa. La defensa real es que esté en un sitio vigilado.
 - **Para que otra persona lo mantenga** necesita el repositorio, su propio
   `include/secrets.h` con los mismos valores (wifi, token, `chat_id` y
-  contraseña OTA, porque todo va dentro del firmware) y su `ota.ini`. Pásaselos
+  contraseña OTA y clave de la web, porque todo va dentro del firmware) y su `ota.ini`. Pásaselos
   en privado, nunca por el canal ni por GitHub.
+
+## Mostrar el estado en la web (opcional)
+
+Quita las barras de `WEB_URL` y `WEB_CLAVE` en `include/secrets.h` y pon la clave
+que te pase quien lleva Cloudflare. Quien tenga esa clave solo puede cambiar el
+cartel de la web; si se filtra, se cambia en Cloudflare y aquí. Sin esas dos
+líneas, el firmware se comporta como antes.
 
 ## Si algo va mal
 
@@ -57,8 +64,10 @@ redes de invitados o eduroam), la OTA no llega y hay que usar el USB.
 | `secrets.h: No such file` | No has copiado `include/secrets.h.example` a `include/secrets.h` |
 | Los dos LED parpadean lento y luego rápido | No llega al wifi: revisa el SSID y la contraseña, y que la red sea de 2,4 GHz |
 | Los dos LED parpadean rápido justo después de meter las llaves | El wifi va pero Telegram no responde: token, `chat_id`, permisos del bot o el certificado ([telegram.md](telegram.md)) |
+| La web pone «Taller» a secas | No le llegan avisos. Mira el puerto serie: `KEEEI web: … (401)` es que la clave no coincide y un número negativo, que no conecta |
 | No detecta las llaves | Mira el cableado del microswitch ([hardware.md](hardware.md)) y que el empujador del cartucho llegue a pulsarlo |
 | No se ve el puerto COM | Falta el driver USB-serie de la placa o el cable solo sirve para cargar |
 
 Referencia de memoria con la versión actual: unos 49 kB de RAM (15 %) y 918 kB
-de flash (70 % de cada ranura OTA).
+de flash (70 % de cada ranura OTA). Con el envío a la web, unos
+51 kB y 992 kB (76 %).
