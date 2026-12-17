@@ -1,6 +1,6 @@
 # 0010. Estado del taller en la cabecera de ieeesbuz.es
 
-- Estado: Propuesta
+- Estado: Aceptada
 - Fecha: 2026-12-17
 
 ## Contexto
